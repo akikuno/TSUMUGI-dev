@@ -82,6 +82,16 @@ def _copy_directories(output_dir: str | Path) -> None:
         temp_file = files("TSUMUGI") / "web" / "app" / filename
         shutil.copy(temp_file, dst_file)
 
+    # Copy the hypothesis cards page and its bundled data
+    temp_file = files("TSUMUGI") / "web" / "hypothesis.html"
+    with as_file(temp_file) as src_file:
+        shutil.copy(src_file, output_dir / "hypothesis.html")
+    dst_dir = output_dir / "data" / "hypothesis"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    temp_file = files("TSUMUGI") / "web" / "hypothesis_data"
+    with as_file(temp_file) as src_dir:
+        shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
+
     # Copy the image directory
     dst_dir = output_dir / "image"
     dst_dir.mkdir(parents=True, exist_ok=True)

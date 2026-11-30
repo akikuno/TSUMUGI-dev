@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description"
+        content="TSUMUGI hypothesis cards: underexplored knockout-mouse genes paired with literature-established genes for the same phenotype." />
+
+    <title>TSUMUGI Hypothesis cards</title>
+    <link rel="icon" href="./image/tsumugi-favicon.ico" />
+
+    <!-- pako for reading gzip JSON -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" defer></script>
+
+    <!-- Custom JS -->
+    <script type="module" src="./js/hypothesis.js"></script>
+
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/hypothesis.css" />
+</head>
+
+<body>
+<div class="wrap">
+<main class="main-container hypothesis-page">
+    <a class="brand" href="./index.html">TSUMUGI</a>
+    <h1>Hypothesis cards</h1>
+    <p class="lead">Pick a resolution (organ system, intermediate phenotype or term), then a phenotype. Each row pairs an underexplored gene (IMPC finding, no literature annotation) with a literature-established gene; the card on the right shows the evidence, the hypothesis and the double-knockout prediction.</p>
+        <form id="hypothesis-search" class="hypothesis-form">
+            <div class="form-row">
+                <span class="form-label">Resolution</span>
+                <div id="level-tabs" class="level-tabs" role="group" aria-label="Phenotype resolution"></div>
+            </div>
+            <div class="form-row">
+                <label class="form-label" for="picker-filter">Phenotype</label>
+                <input id="picker-filter" type="search" placeholder="filter by name" autocomplete="off" />
+                <label class="gene-label" for="known-gene">Known gene (optional)</label>
+                <input id="known-gene" name="gene" />
+                <button type="submit">Apply</button>
+            </div>
+            <div id="picker" class="picker"></div>
+        </form>
+    <h2 id="phenotype-title"></h2>
+    <p id="status" role="status"></p>
+        <div class="hypothesis-layout">
+        <div class="hypothesis-table" id="results" hidden>
+            <table>
+                <caption class="hypothesis-caption">Select an underexplored gene to open its card.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Underexplored gene</th>
+                        <th scope="col">Literature gene (MGI)</th>
+                        <th scope="col" id="term-column" hidden>Phenotype term</th>
+                        <th scope="col">Relation types</th>
+                        <th scope="col">Top relation</th>
+                        <th scope="col">Consistency</th>
+                    </tr>
+                </thead>
+                <tbody id="cards"></tbody>
+            </table>
+        </div>
+        <article id="card" tabindex="-1" hidden></article>
+        </div>
+    </main>
+<p class="note">2,106 hypothesis cards (gap genes with and without other literature annotations; IMPC release 25.0; HumanNet-FN gate; known evidence at the term or a descendant, listed by closeness to the term). Gene links go to the IMPC search page. "Rank" is the rank within the card's own term.</p>
+</div>
+</body>
+
+</html>

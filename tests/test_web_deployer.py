@@ -1,3 +1,6 @@
+import gzip
+import json
+
 from TSUMUGI import web_deployer
 
 
@@ -31,3 +34,22 @@ def test_select_targetted_genes_unions_gene_and_gene_list_symbols(tmp_path):
     (webapp_dir / "available_gene_list_symbols.txt").write_text("GeneA\nGeneB\n", encoding="utf-8")
 
     assert web_deployer.select_targetted_genes(tmp_path) == {"GeneA", "GeneB"}
+
+
+def test_copy_directories_includes_hypothesis_page_and_data(tmp_path):
+    output_dir = tmp_path / "TSUMUGI-webapp"
+
+    web_deployer._copy_directories(output_dir)
+
+    assert (output_dir / "hypothesis.html").is_file()
+    assert (output_dir / "js" / "hypothesis.js").is_file()
+    assert (output_dir / "js" / "hypothesisLevels.js").is_file()
+    assert (output_dir / "css" / "hypothesis.css").is_file()
+
+    levels = json.loads((output_dir / "data" / "hypothesis" / "levels.json").read_text(encoding="utf-8"))
+    with gzip.open(output_dir / "data" / "hypothesis" / "cards.json.gz", "rt", encoding="utf-8") as handle:
+        cards = json.load(handle)
+
+    assert cards
+    assert {"levels", "names", "parent"} <= set(levels)
+    assert all(card["mp_term_id"] in levels["levels"] for card in cards)
