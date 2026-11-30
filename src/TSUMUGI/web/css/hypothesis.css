@@ -43,14 +43,18 @@ body { background-color: #FFEBD8; }
 .hypothesis-page h2 { color: #d65f00; font-size: 1.4rem; margin: 0.4em 0 0.1em; }
 .hypothesis-page #status { color: #666; margin: 0 0 0.8em; }
 
+.column-guide { margin: 0 0 14px; background: #fff8f2; border: 1px solid #ffd9b8; border-radius: 12px; padding: 8px 14px; font-size: 0.88rem; }
+.column-guide summary { cursor: pointer; color: #d65f00; font-weight: 700; }
+.column-guide dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 8px 0 4px; }
+.column-guide dt { color: #8a4a00; font-weight: 700; }
+.column-guide dd { margin: 0; color: #555; }
+@media (max-width: 640px) { .column-guide dl { grid-template-columns: minmax(0, 1fr); } .column-guide dd { margin-bottom: 6px; } }
 /* ranked list */
 .hypothesis-table { overflow-x: auto; background: #fff; border: 2px solid #ffd9b8; border-radius: 14px; }
 .hypothesis-page table { width: 100%; border-collapse: separate; border-spacing: 0; }
 .hypothesis-caption { text-align: left; color: #666; font-size: 0.9rem; padding: 10px 14px 4px; caption-side: top; }
-.hypothesis-caption .caption-note { display: block; margin-top: 4px; font-size: 0.82rem; color: #777; max-width: 110ch; }
-.hypothesis-caption .caption-note b { color: #8a4a00; }
 .hypothesis-page th {
-    background: #fff3e8; color: #8a4a00; text-align: left; padding: 10px 14px; border-bottom: 2px solid #ffd9b8; font-weight: 700; white-space: nowrap;
+    background: #fff3e8; color: #8a4a00; text-align: left; padding: 10px 14px; border-bottom: 2px solid #ffd9b8; font-weight: 700; line-height: 1.25;
 }
 .hypothesis-page td { padding: 9px 14px; border-bottom: 1px solid #f3e6da; vertical-align: middle; }
 .hypothesis-page tbody tr:last-child td { border-bottom: none; }
@@ -63,7 +67,7 @@ body { background-color: #FFEBD8; }
 }
 .hypothesis-page td button.gene:hover, .hypothesis-page td button.gene[aria-current="true"] { background: #ffeddc; border-color: #ff8c00; }
 .hypothesis-page tbody tr.selected td { background: #fff3e8; }
-.hypothesis-page .dots { color: #ff8c00; letter-spacing: 0.1em; font-size: 0.8rem; margin-left: 6px; }
+.hypothesis-page td.relations .relation { display: inline-flex; align-items: center; white-space: nowrap; margin: 1px 14px 1px 0; }
 .chip { display: inline-block; border-radius: 999px; padding: 2px 11px; font-size: 0.85rem; white-space: nowrap; }
 .chip.consistent { background: #ffeddc; color: #d65f00; }
 .chip.inconsistent { background: #eee; color: #555; }

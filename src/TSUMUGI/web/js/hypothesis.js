@@ -118,11 +118,13 @@ function el(doc, tag, cls, text) {
     return node;
 }
 
-function chip(doc, consistency) {
+/** Chip for the direction check. "Not assessed" in the data means there was no direction to compare. */
+function chip(doc, consistency, reason = "") {
     const span = doc.createElement("span");
     const cls = consistency === "Consistent" ? "consistent" : consistency === "Inconsistent" ? "inconsistent" : "na";
     span.className = `chip ${cls}`;
-    span.textContent = consistency;
+    span.textContent = cls === "na" ? "Not testable" : consistency;
+    if (reason) span.title = reason;
     return span;
 }
 
@@ -150,12 +152,14 @@ function renderRows(tbody, cards, onSelect, options = {}) {
         if (options.showTerm) cells.push(el(doc, "td", "term", card.mp_term_name));
         const count = el(doc, "td", "", String(card.relation_count));
         const counted = [...new Set(card.linking_evidence.map((e) => e.type).filter((type) => COUNTED.has(type)))];
-        count.title = `Relation types linking ${card.unknown_gene} and ${card.known_gene}: ${counted.join(", ")}`;
-        count.append(el(doc, "span", "dots", "●".repeat(Math.min(card.relation_count, 8))));
-        const top = el(doc, "td", "", card.top_relation);
-        if (top.insertAdjacentHTML) top.insertAdjacentHTML("afterbegin", glyphSVG(GLYPH_KIND[card.top_relation] || "other"));
+        const top = el(doc, "td", "relations");
+        for (const type of counted) {
+            const item = el(doc, "span", "relation", type);
+            if (item.insertAdjacentHTML) item.insertAdjacentHTML("afterbegin", glyphSVG(GLYPH_KIND[type] || "other"));
+            top.append(item);
+        }
         const cons = doc.createElement("td");
-        cons.append(chip(doc, card.consistency));
+        cons.append(chip(doc, card.consistency, card.regulatory_structure));
         row.append(...cells, count, top, cons);
         return row;
     });
