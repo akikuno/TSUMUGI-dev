@@ -143,7 +143,9 @@ function renderRows(tbody, cards, onSelect, options = {}) {
             onSelect(card);
         });
         unknown.append(button);
-        const known = el(doc, "td", "", card.known_gene);
+        const known = doc.createElement("td");
+        if (card.known_mgi) appendLink(known, card.known_gene, `https://www.informatics.jax.org/marker/${encodeURIComponent(card.known_mgi)}`);
+        else known.textContent = card.known_gene;
         const cells = [rank, unknown, known];
         if (options.showTerm) cells.push(el(doc, "td", "term", card.mp_term_name));
         const count = el(doc, "td", "", String(card.relation_count));
