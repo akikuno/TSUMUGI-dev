@@ -159,9 +159,7 @@ function renderRows(tbody, cards, onSelect, options = {}) {
             if (item.insertAdjacentHTML) item.insertAdjacentHTML("afterbegin", glyphSVG(GLYPH_KIND[type] || "other"));
             top.append(item);
         }
-        const cons = doc.createElement("td");
-        cons.append(chip(doc, card.consistency, card.regulatory_structure));
-        row.append(...cells, count, top, cons);
+        row.append(...cells, count, top);
         return row;
     });
     tbody.replaceChildren(...rows);

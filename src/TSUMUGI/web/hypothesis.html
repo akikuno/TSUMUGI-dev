@@ -49,13 +49,11 @@
             <summary>What the columns mean</summary>
             <dl>
                 <dt>Rank</dt>
-                <dd>Order within the phenotype term: cards with more relation types first, then by the kind of the first relation. Direction consistency is not used for ranking.</dd>
+                <dd>Order within the phenotype term: cards with more relation types first, then by the kind of the first relation.</dd>
                 <dt>No. of relation types</dt>
                 <dd>How many of nine kinds of evidence link the two genes: direct relation, ligand–receptor, shared ligand, shared receptor, protein family, shared GO molecular function, shared pathway, functional network, physical interaction. Co-expression, co-citation and shared annotations appear on the card but are not counted.</dd>
                 <dt>Relations</dt>
                 <dd>Those relation types. The first one is the type the card's hypothesis is built on.</dd>
-                <dt>Direction consistency</dt>
-                <dd>Whether the phenotype direction in the two single knockouts matches what the gene–gene relation predicts (activation or parallel action: same direction; inhibition: opposite). <i>Not testable</i> means there is no direction to compare: the relation has none (for example a functional network link) or the phenotype has none (an "abnormal …" term). It is not a negative result.</dd>
             </dl>
         </details>
         <div class="hypothesis-layout">
@@ -70,7 +68,6 @@
                         <th scope="col" id="term-column" hidden>Phenotype term</th>
                         <th scope="col">No. of relation types</th>
                         <th scope="col">Relations</th>
-                        <th scope="col">Direction consistency</th>
                     </tr>
                 </thead>
                 <tbody id="cards"></tbody>
