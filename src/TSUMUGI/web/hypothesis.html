@@ -48,14 +48,15 @@
         <div class="hypothesis-layout">
         <div class="hypothesis-table" id="results" hidden>
             <table>
-                <caption class="hypothesis-caption">Select an underexplored gene to open its card.</caption>
+                <caption class="hypothesis-caption">Select an underexplored gene to open its card.
+                    <span class="caption-note"><b>No. of relation types</b>: how many of nine kinds of evidence link the two genes (direct relation, ligand–receptor, shared ligand, shared receptor, protein family, shared GO molecular function, shared pathway, functional network, physical interaction). Hover a number to see which. Co-expression, co-citation and shared annotations appear on the card but are not counted. <b>Top relation</b>: the relation type the card's hypothesis is built on.</span></caption>
                 <thead>
                     <tr>
                         <th scope="col">Rank</th>
                         <th scope="col">Underexplored gene</th>
                         <th scope="col">Literature gene (MGI)</th>
                         <th scope="col" id="term-column" hidden>Phenotype term</th>
-                        <th scope="col">Relation types</th>
+                        <th scope="col">No. of relation types</th>
                         <th scope="col">Top relation</th>
                         <th scope="col">Consistency</th>
                     </tr>

@@ -149,6 +149,8 @@ function renderRows(tbody, cards, onSelect, options = {}) {
         const cells = [rank, unknown, known];
         if (options.showTerm) cells.push(el(doc, "td", "term", card.mp_term_name));
         const count = el(doc, "td", "", String(card.relation_count));
+        const counted = [...new Set(card.linking_evidence.map((e) => e.type).filter((type) => COUNTED.has(type)))];
+        count.title = `Relation types linking ${card.unknown_gene} and ${card.known_gene}: ${counted.join(", ")}`;
         count.append(el(doc, "span", "dots", "●".repeat(Math.min(card.relation_count, 8))));
         const top = el(doc, "td", "", card.top_relation);
         if (top.insertAdjacentHTML) top.insertAdjacentHTML("afterbegin", glyphSVG(GLYPH_KIND[card.top_relation] || "other"));

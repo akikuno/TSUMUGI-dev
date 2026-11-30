@@ -47,6 +47,8 @@ body { background-color: #FFEBD8; }
 .hypothesis-table { overflow-x: auto; background: #fff; border: 2px solid #ffd9b8; border-radius: 14px; }
 .hypothesis-page table { width: 100%; border-collapse: separate; border-spacing: 0; }
 .hypothesis-caption { text-align: left; color: #666; font-size: 0.9rem; padding: 10px 14px 4px; caption-side: top; }
+.hypothesis-caption .caption-note { display: block; margin-top: 4px; font-size: 0.82rem; color: #777; max-width: 110ch; }
+.hypothesis-caption .caption-note b { color: #8a4a00; }
 .hypothesis-page th {
     background: #fff3e8; color: #8a4a00; text-align: left; padding: 10px 14px; border-bottom: 2px solid #ffd9b8; font-weight: 700; white-space: nowrap;
 }
