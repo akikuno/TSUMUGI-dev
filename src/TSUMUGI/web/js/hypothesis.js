@@ -28,7 +28,8 @@ try {
 }
 
 // Hypothesis card rendering with pictograms (same visual language as the paper figures).
-const ORANGE = "#ff8c00", DARK = "#d65f00", BLUE = "#0072B2", GREY = "#9a9a9a", LIGHT = "#e6e6e6";
+// Accent (orange) marks the underexplored gene; everything else is drawn in the main ink colour.
+const INK = "#444", DARK = "#d65f00", KNOWN = "#333", GREY = "#9a9a9a", LIGHT = "#e6e6e6";
 const COUNTED = new Set(["Direct relation", "Ligand–receptor", "Shared ligand", "Shared receptor", "Protein family",
     "Shared GO-MF", "Shared pathway", "Functional network", "Physical interaction"]);
 const GLYPH_KIND = { "Direct relation": "direct", "Ligand–receptor": "ligand", "Shared ligand": "shared_lr", "Shared receptor": "shared_lr",
@@ -37,7 +38,7 @@ const GLYPH_LABEL = { direct: "direct, signed", ligand: "ligand–receptor", sha
     function: "shared function", pathway: "shared pathway", network: "functional network", physical: "physical interaction" };
 
 /** SVG pictogram for one relation type, 72x44 viewBox, drawn in the accent colour. */
-function glyphSVG(kind, color = ORANGE) {
+function glyphSVG(kind, color = INK) {
     const disc = (x, y, r = 6, c = color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
     let body = "";
     switch (kind) {
@@ -253,7 +254,7 @@ function renderCard(article, card, geneUrl) {
     const head = el(doc, "div", "card-head");
     head.append(geneNode(doc, "IMPC", card.unknown_gene, DARK, geneUrl(card.unknown_gene), card.unknown_mgi));
     head.append(el(doc, "div", "times", "×"));
-    head.append(geneNode(doc, "MGI", card.known_gene, BLUE, geneUrl(card.known_gene), card.known_mgi));
+    head.append(geneNode(doc, "MGI", card.known_gene, KNOWN, geneUrl(card.known_gene), card.known_mgi));
     const pheno = el(doc, "div", "pheno");
     pheno.innerHTML = phenotypeIcon(card);
     pheno.append(el(doc, "div", "pheno-name", card.mp_term_name), el(doc, "div", "pheno-id", `${card.mp_term_id} · rank ${card.rank_within_term}`));
@@ -303,9 +304,9 @@ function renderCard(article, card, geneUrl) {
         const head2 = st === "Activation" ? `<path d="M100 20 L112 26 L100 32 Z" fill="#333"/>` : `<path d="M110 14 V38" stroke="#333" stroke-width="3"/>`;
         rrow.innerHTML = `<svg viewBox="0 0 190 52" width="190" height="52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="${DARK}"/><text x="26" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text>` +
             `<path d="M48 26 H110" stroke="#333" stroke-width="2.5"/>${head2.replace("M100 20 L112 26 L100 32", "M110 20 L122 26 L110 32").replace("M110 14 V38", "M120 14 V38")}<text x="80" y="16" font-size="14" text-anchor="middle" fill="#333">${sign}</text>` +
-            `<circle cx="154" cy="26" r="20" fill="${BLUE}"/><text x="154" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text></svg>`;
+            `<circle cx="154" cy="26" r="20" fill="${KNOWN}"/><text x="154" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text></svg>`;
     } else if (st === "Parallel") {
-        rrow.innerHTML = `<svg viewBox="0 0 190 52" width="190" height="52" aria-hidden="true"><circle cx="50" cy="26" r="20" fill="${DARK}"/><text x="50" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text><circle cx="130" cy="26" r="20" fill="${BLUE}"/><text x="130" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text><text x="90" y="31" font-size="16" text-anchor="middle" fill="#333">∥</text></svg>`;
+        rrow.innerHTML = `<svg viewBox="0 0 190 52" width="190" height="52" aria-hidden="true"><circle cx="50" cy="26" r="20" fill="${DARK}"/><text x="50" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">IMPC</text><circle cx="130" cy="26" r="20" fill="${KNOWN}"/><text x="130" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">MGI</text><text x="90" y="31" font-size="16" text-anchor="middle" fill="#333">∥</text></svg>`;
     } else {
         rrow.append(el(doc, "span", "muted", "direction unknown"));
     }
